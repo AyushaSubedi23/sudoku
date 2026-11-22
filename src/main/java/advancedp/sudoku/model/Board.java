@@ -15,9 +15,11 @@ public class Board {
     public int getValue(int row, int col) {
         return cells[row][col].getValue();
     }
+
     public void setValue(int row, int col, int value) {
         cells[row][col].setValue(value);
     }
+
     public void print() {
         for (int r = 0; r < SIZE; r++) {
             for (int c = 0; c < SIZE; c++) {
@@ -27,5 +29,14 @@ public class Board {
             System.out.println();
         }
     }
+
+    public boolean isValidPlacement(int row, int col, int value) {
+        for (int i = 0; i < SIZE; i++) {
+            if (i != col && cells[row][i].getValue() == value) return false; // same row
+            if (i != row && cells[i][col].getValue() == value) return false; // same column
+        }
+        return true;
+    }
 }
+
 
