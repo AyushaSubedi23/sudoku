@@ -15,6 +15,9 @@ public class Board {
     public int getValue(int row, int col) {
         return cells[row][col].getValue();
     }
+    public void setValue(int row, int col, int value) {
+        cells[row][col].setValue(value);
+    }
     public void print() {
         for (int r = 0; r < SIZE; r++) {
             for (int c = 0; c < SIZE; c++) {
@@ -25,3 +28,4 @@ public class Board {
         }
     }
 }
+

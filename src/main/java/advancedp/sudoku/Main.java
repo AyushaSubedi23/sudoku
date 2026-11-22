@@ -7,6 +7,8 @@ public class Main {
         System.out.println("Let's make Sudoku");
 
         Board board = new Board();
-        System.out.println(board.getValue(0, 0));
+        board.setValue(0, 0, 5);
+        board.setValue(4, 4, 9);
+        board.print();
     }
 }
