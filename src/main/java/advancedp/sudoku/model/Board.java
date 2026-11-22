@@ -15,4 +15,13 @@ public class Board {
     public int getValue(int row, int col) {
         return cells[row][col].getValue();
     }
+    public void print() {
+        for (int r = 0; r < SIZE; r++) {
+            for (int c = 0; c < SIZE; c++) {
+                int v = cells[r][c].getValue();
+                System.out.print((v == 0 ? "." : v) + " ");
+            }
+            System.out.println();
+        }
+    }
 }
