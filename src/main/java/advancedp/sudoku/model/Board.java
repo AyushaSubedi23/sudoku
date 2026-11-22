@@ -1,0 +1,18 @@
+package advancedp.sudoku.model;
+
+public class Board {
+    public static final int SIZE = 9;
+    private final Cell[][] cells = new Cell[SIZE][SIZE];
+
+    public Board() {
+        for (int r = 0; r < SIZE; r++) {
+            for (int c = 0; c < SIZE; c++) {
+                cells[r][c] = new Cell(0, false);
+            }
+        }
+    }
+
+    public int getValue(int row, int col) {
+        return cells[row][col].getValue();
+    }
+}
