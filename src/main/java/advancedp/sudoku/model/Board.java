@@ -32,8 +32,17 @@ public class Board {
 
     public boolean isValidPlacement(int row, int col, int value) {
         for (int i = 0; i < SIZE; i++) {
-            if (i != col && cells[row][i].getValue() == value) return false; // same row
-            if (i != row && cells[i][col].getValue() == value) return false; // same column
+            if (i != col && cells[row][i].getValue() == value) return false;
+            if (i != row && cells[i][col].getValue() == value) return false;
+        }
+        int boxRow = (row / 3) * 3;
+        int boxCol = (col / 3) * 3;
+        for (int r = boxRow; r < boxRow + 3; r++) {
+            for (int c = boxCol; c < boxCol + 3; c++) {
+                if ((r != row || c != col) && cells[r][c].getValue() == value) {
+                    return false;
+                }
+            }
         }
         return true;
     }
