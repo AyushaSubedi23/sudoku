@@ -46,6 +46,17 @@ public class Board {
         }
         return true;
     }
+
+    public int[] findEmptyCell() {
+        for (int r = 0; r < SIZE; r++) {
+            for (int c = 0; c < SIZE; c++) {
+                if (cells[r][c].getValue() == 0) {
+                    return new int[] {r, c};
+                }
+            }
+        }
+        return null;
+    }
 }
 
 

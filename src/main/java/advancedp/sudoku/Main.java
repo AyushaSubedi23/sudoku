@@ -7,10 +7,10 @@ public class Main {
         System.out.println("Let's make Sudoku");
 
         Board board = new Board();
+        int[] spot = board.findEmptyCell();
+        System.out.println(spot[0] + ", " + spot[1]);
+
         board.setValue(0, 0, 5);
-        System.out.println(board.isValidPlacement(0, 5, 5));
-        System.out.println(board.isValidPlacement(5, 0, 5));
-        System.out.println(board.isValidPlacement(1, 1, 5));
-        System.out.println(board.isValidPlacement(5, 5, 5));
-    }
+        spot = board.findEmptyCell();
+        System.out.println(spot[0] + ", " + spot[1]);    }
 }
