@@ -46,7 +46,6 @@ public class Board {
         }
         return true;
     }
-
     public int[] findEmptyCell() {
         for (int r = 0; r < SIZE; r++) {
             for (int c = 0; c < SIZE; c++) {
@@ -57,6 +56,24 @@ public class Board {
         }
         return null;
     }
+
+    public boolean solve() {
+        int[] spot = findEmptyCell();
+        if (spot == null) {
+            return true; // no empty cells left, the board is solved
+        }
+        int row = spot[0];
+        int col = spot[1];
+
+        for (int value = 1; value <= 9; value++) {
+            if (isValidPlacement(row, col, value)) {
+                cells[row][col].setValue(value);   // try it
+                if (solve()) {
+                    return true;                   // it worked all the way down
+                }
+                cells[row][col].setValue(0);       // dead end, undo (backtrack)
+            }
+        }
+        return false; // nothing fit here, tell the caller to go back
+    }
 }
-
-

@@ -7,10 +7,7 @@ public class Main {
         System.out.println("Let's make Sudoku");
 
         Board board = new Board();
-        int[] spot = board.findEmptyCell();
-        System.out.println(spot[0] + ", " + spot[1]);
-
         board.setValue(0, 0, 5);
-        spot = board.findEmptyCell();
-        System.out.println(spot[0] + ", " + spot[1]);    }
+        board.solve();
+        board.print();    }
 }
