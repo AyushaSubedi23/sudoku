@@ -1,6 +1,7 @@
 package advancedp.sudoku;
 
 import advancedp.sudoku.model.Board;
+import advancedp.sudoku.model.Difficulty;
 
 public class Main {
     public static void main(String[] args) {
@@ -8,5 +9,6 @@ public class Main {
 
         Board board = new Board();
         board.solveRandom();
-        board.print();   }
+        board.removeCells(Difficulty.EASY.getCellsToRemove());
+        board.print(); }
 }

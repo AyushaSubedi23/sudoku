@@ -1,5 +1,6 @@
 package advancedp.sudoku.model;
 
+import java.util.Random;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -106,5 +107,18 @@ public class Board {
         }
         return false;
     }
+    public void removeCells(int count) {
+        Random random = new Random();
+        int removed = 0;
+        while (removed < count) {
+            int r = random.nextInt(SIZE);
+            int c = random.nextInt(SIZE);
+            if (cells[r][c].getValue() != 0) {
+                cells[r][c].setValue(0);
+                removed++;
+            }
+        }
+    }
 }
+
 
