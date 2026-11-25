@@ -1,5 +1,10 @@
 package advancedp.sudoku.model;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+
 public class Board {
     public static final int SIZE = 9;
     private final Cell[][] cells = new Cell[SIZE][SIZE];
@@ -76,4 +81,30 @@ public class Board {
         }
         return false; // nothing fit here, tell the caller to go back
     }
+    public boolean solveRandom() {
+        int[] spot = findEmptyCell();
+        if (spot == null) {
+            return true;
+        }
+        int row = spot[0];
+        int col = spot[1];
+
+        List<Integer> numbers = new ArrayList<>();
+        for (int i = 1; i <= 9; i++) {
+            numbers.add(i);
+        }
+        Collections.shuffle(numbers);
+
+        for (int value : numbers) {
+            if (isValidPlacement(row, col, value)) {
+                cells[row][col].setValue(value);
+                if (solveRandom()) {
+                    return true;
+                }
+                cells[row][col].setValue(0);
+            }
+        }
+        return false;
+    }
 }
+
