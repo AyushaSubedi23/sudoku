@@ -34,6 +34,6 @@ public class PuzzleGenerator {
                 board.setValue(row, col, backup);
             }
         }
-        return board;
+        return board.lockClues();
     }
 }

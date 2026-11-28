@@ -71,6 +71,19 @@ public class Board {
         }
     }
 
+    public Board lockClues() {
+        Board locked = new Board();
+        for (int r = 0; r < SIZE; r++) {
+            for (int c = 0; c < SIZE; c++) {
+                int v = cells[r][c].getValue();
+                if (v != 0) {
+                    locked.cells[r][c] = new Cell(v, true);
+                }
+            }
+        }
+        return locked;
+    }
+
 }
 
 
