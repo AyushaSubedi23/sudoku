@@ -42,4 +42,7 @@ public class Game {
     public Board getBoard() {
         return board;
     }
+    public Hint requestHint() {
+        return board.findHint();
+    }
 }

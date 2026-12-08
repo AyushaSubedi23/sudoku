@@ -1,6 +1,5 @@
 package advancedp.sudoku.model;
 
-import java.util.Random;
 
 public class Board {
     public static final int SIZE = 9;
@@ -58,18 +57,6 @@ public class Board {
         }
         return null;
     }
-    public void removeCells(int count) {
-        Random random = new Random();
-        int removed = 0;
-        while (removed < count) {
-            int r = random.nextInt(SIZE);
-            int c = random.nextInt(SIZE);
-            if (cells[r][c].getValue() != 0) {
-                cells[r][c].setValue(0);
-                removed++;
-            }
-        }
-    }
 
     public Board lockClues() {
         Board locked = new Board();
@@ -120,6 +107,31 @@ public class Board {
         return null;
     }
 
+    public String toSaveString() {
+        StringBuilder values = new StringBuilder();
+        StringBuilder givens = new StringBuilder();
+        for (int r = 0; r < SIZE; r++) {
+            for (int c = 0; c < SIZE; c++) {
+                values.append(cells[r][c].getValue());
+                givens.append(cells[r][c].isGiven() ? '1' : '0');
+            }
+        }
+        return values + "\n" + givens;
+    }
+
+    public static Board fromSaveString(String text) {
+        String[] lines = text.split("\n");
+        if (lines.length != 2 || lines[0].length() != SIZE * SIZE || lines[1].length() != SIZE * SIZE) {
+            throw new IllegalArgumentException("Save data is corrupted");
+        }
+        Board board = new Board();
+        for (int i = 0; i < SIZE * SIZE; i++) {
+            int value = lines[0].charAt(i) - '0';
+            boolean given = lines[1].charAt(i) == '1';
+            board.cells[i / SIZE][i % SIZE] = new Cell(value, given);
+        }
+        return board;
+    }
 
 }
 
