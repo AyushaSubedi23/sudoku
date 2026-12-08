@@ -96,6 +96,29 @@ public class Board {
         }
         return true;
     }
+    public Hint findHint() {
+        for (int r = 0; r < SIZE; r++) {
+            for (int c = 0; c < SIZE; c++) {
+                if (cells[r][c].getValue() != 0) {
+                    continue;
+                }
+                int onlyValue = 0;
+                int candidates = 0;
+                for (int v = 1; v <= 9; v++) {
+                    if (isValidPlacement(r, c, v)) {
+                        onlyValue = v;
+                        candidates++;
+                    }
+                }
+                if (candidates == 1) {
+                    return new Hint(r, c, onlyValue,
+                            "Only " + onlyValue + " fits in row " + (r + 1) + ", column " + (c + 1)
+                                    + ": every other number already appears in its row, column or box.");
+                }
+            }
+        }
+        return null;
+    }
 
 
 }
