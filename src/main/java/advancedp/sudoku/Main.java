@@ -7,9 +7,10 @@ public class Main {
         System.out.println("Let's make Sudoku");
 
 
-
-        Game game = new Game(new PuzzleGenerator().generate(Difficulty.EASY));
-        game.getBoard().print();
-        game.makeMove(0, 0, 5);
+        Board board = new Board();
+        new RandomSolver().solve(board);
+        System.out.println(board.isSolved());   // full valid board
+        board.setValue(0, 0, 0);
+        System.out.println(board.isSolved());   // one empty cell
 }
 }

@@ -83,6 +83,20 @@ public class Board {
         }
         return locked;
     }
+    public boolean isSolved() {
+        if (findEmptyCell() != null) {
+            return false;
+        }
+        for (int r = 0; r < SIZE; r++) {
+            for (int c = 0; c < SIZE; c++) {
+                if (!isValidPlacement(r, c, cells[r][c].getValue())) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
 
 }
 
