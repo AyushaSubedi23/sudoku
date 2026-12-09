@@ -47,11 +47,12 @@ public class Board {
         }
         return true;
     }
+
     public int[] findEmptyCell() {
         for (int r = 0; r < SIZE; r++) {
             for (int c = 0; c < SIZE; c++) {
                 if (cells[r][c].getValue() == 0) {
-                    return new int[] {r, c};
+                    return new int[]{r, c};
                 }
             }
         }
@@ -70,6 +71,7 @@ public class Board {
         }
         return locked;
     }
+
     public boolean isSolved() {
         if (findEmptyCell() != null) {
             return false;
@@ -83,6 +85,7 @@ public class Board {
         }
         return true;
     }
+
     public Hint findHint() {
         for (int r = 0; r < SIZE; r++) {
             for (int c = 0; c < SIZE; c++) {
