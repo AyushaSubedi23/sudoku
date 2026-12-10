@@ -30,6 +30,9 @@ public class Board {
             System.out.println();
         }
     }
+    public boolean isGiven(int row, int col) {
+        return cells[row][col].isGiven();
+    }
 
     public boolean isValidPlacement(int row, int col, int value) {
         for (int i = 0; i < SIZE; i++) {
