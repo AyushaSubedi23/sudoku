@@ -10,6 +10,7 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
@@ -18,8 +19,11 @@ import javafx.stage.Stage;
 
 public class App extends Application {
     private Game game;
+    private Difficulty difficulty = Difficulty.EASY;
+    private Theme theme = Theme.LIGHT;
     private final Label[][] cells = new Label[Board.SIZE][Board.SIZE];
     private final Label status = new Label("Click a cell, then type 1-9");
+    private final BorderPane root = new BorderPane();
     private int selRow = -1;
     private int selCol = -1;
 
@@ -52,23 +56,40 @@ public class App extends Application {
         redo.setOnAction(e -> { game.redo(); refresh(); });
         hint.setOnAction(e -> showHint());
         newGame.setOnAction(e -> startNewGame());
+
+        ComboBox<Difficulty> difficultyBox = new ComboBox<>();
+        difficultyBox.getItems().addAll(Difficulty.values());
+        difficultyBox.setValue(difficulty);
+        difficultyBox.setOnAction(e -> {
+            difficulty = difficultyBox.getValue();
+            startNewGame();
+        });
+
+        ComboBox<Theme> themeBox = new ComboBox<>();
+        themeBox.getItems().addAll(Theme.values());
+        themeBox.setValue(theme);
+        themeBox.setOnAction(e -> {
+            theme = themeBox.getValue();
+            applyTheme();
+        });
+
         for (Button b : new Button[] {undo, redo, hint, newGame}) {
             b.setFocusTraversable(false);
         }
+        difficultyBox.setFocusTraversable(false);
+        themeBox.setFocusTraversable(false);
 
-        HBox buttons = new HBox(10, undo, redo, hint, newGame);
+        HBox buttons = new HBox(10, undo, redo, hint, newGame, difficultyBox, themeBox);
         buttons.setAlignment(Pos.CENTER);
         buttons.setPadding(new Insets(10));
         status.setPadding(new Insets(10));
-        status.setStyle("-fx-font-size: 14;");
 
-        BorderPane root = new BorderPane();
         root.setTop(status);
         BorderPane.setAlignment(status, Pos.CENTER);
         root.setCenter(grid);
         root.setBottom(buttons);
 
-        Scene scene = new Scene(root, 600, 680);
+        Scene scene = new Scene(root, 700, 680);
         scene.setOnKeyPressed(e -> {
             String t = e.getText();
             if (t.matches("[1-9]")) {
@@ -80,16 +101,23 @@ public class App extends Application {
         });
 
         startNewGame();
+        applyTheme();
         stage.setTitle("Sudoku");
         stage.setScene(scene);
         stage.show();
     }
 
     private void startNewGame() {
-        game = new Game(new PuzzleGenerator().generate(Difficulty.EASY));
+        game = new Game(new PuzzleGenerator().generate(difficulty));
         selRow = -1;
         selCol = -1;
         status.setText("Click a cell, then type 1-9");
+        refresh();
+    }
+
+    private void applyTheme() {
+        root.setStyle("-fx-background-color: " + theme.background + ";");
+        status.setStyle("-fx-font-size: 14; -fx-text-fill: " + theme.text + ";");
         refresh();
     }
 
@@ -140,13 +168,13 @@ public class App extends Application {
                 Label cell = cells[r][c];
                 cell.setText(v == 0 ? "" : String.valueOf(v));
 
-                String bg = (r == selRow && c == selCol) ? "#ffe082" : "white";
-                String color = board.isGiven(r, c) ? "black" : "#1565c0";
+                String bg = (r == selRow && c == selCol) ? theme.selected : theme.cellBackground;
+                String color = board.isGiven(r, c) ? theme.clue : theme.player;
                 String weight = board.isGiven(r, c) ? "bold" : "normal";
                 if (v != 0 && !board.isGiven(r, c) && !board.isValidPlacement(r, c, v)) {
-                    color = "#c62828";
+                    color = theme.error;
                 }
-                cell.setStyle("-fx-background-color: " + bg + "; -fx-border-color: #9e9e9e;"
+                cell.setStyle("-fx-background-color: " + bg + "; -fx-border-color: " + theme.border + ";"
                         + "-fx-font-size: 22; -fx-text-fill: " + color + "; -fx-font-weight: " + weight + ";");
             }
         }
