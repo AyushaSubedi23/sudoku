@@ -1,5 +1,4 @@
 package advancedp.sudoku;
-import advancedp.sudoku.data.SaveManager;
 import advancedp.sudoku.model.*;
 
 public class Main {

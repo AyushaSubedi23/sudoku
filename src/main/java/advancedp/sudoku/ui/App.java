@@ -22,7 +22,7 @@ public class App extends Application {
     private Difficulty difficulty = Difficulty.EASY;
     private Theme theme = Theme.LIGHT;
     private final Label[][] cells = new Label[Board.SIZE][Board.SIZE];
-    private final Label status = new Label("Click a cell, then type 1-9");
+    private final Label status = new Label("Select a cell then enter a number");
     private final BorderPane root = new BorderPane();
     private int selRow = -1;
     private int selCol = -1;
@@ -136,7 +136,7 @@ public class App extends Application {
             game.makeMove(selRow, selCol, value);
             Board board = game.getBoard();
             if (board.isSolved()) {
-                status.setText("Solved! Nice work.");
+                status.setText("Solved! Good job");
             } else if (value != 0 && !board.isValidPlacement(selRow, selCol, value)) {
                 status.setText("Careful: " + value + " already appears in its row, column or box");
             } else {
@@ -151,7 +151,7 @@ public class App extends Application {
     private void showHint() {
         Hint hint = game.requestHint();
         if (hint == null) {
-            status.setText("No easy hint available right now");
+            status.setText("No more hint is available right now");
             return;
         }
         selRow = hint.getRow();
